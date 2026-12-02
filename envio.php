@@ -12,7 +12,7 @@ $direction = $_POST["direction"];
 $correo = $_POST["correo"];
 $comentarios = $_POST["comentarios"];
 
-$stmt = $con->prepare("INSERT INTO datos (nombres, direction, correo, comentarios) VALUES (?, ?, ?, ?)");
+$stmt = $con->prepare("INSERT INTO datos (nombre, direction, correo, comentarios) VALUES (?, ?, ?, ?)");
 $stmt->bind_param("ssss", $nombres, $direction, $correo, $comentarios);
 
 if (!$stmt->execute()) {
