@@ -1,12 +1,17 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 $host = getenv("MYSQLHOST");
 $user = getenv("MYSQLUSER");
 $password = getenv("MYSQLPASSWORD");
 $db = getenv("MYSQLDATABASE");
-$port = getenv("MYSQLPORT");
+$port = (int)getenv("MYSQLPORT");
 
 $con = mysqli_connect($host, $user, $password, $db, $port) or die("Problemas al conectar");
 mysqli_select_db($con, $db);
+
+// trabajando con las variables
 
 $nombres = $_POST["nombres"];
 $direction = $_POST["direction"];
@@ -15,6 +20,8 @@ $comentarios = $_POST["comentarios"];
 
 $sql = "INSERT INTO datos (nombre, direction, correo, comentarios) VALUES ('$nombres','$direction','$correo','$comentarios')";
 $ejecutar = mysqli_query($con, $sql);
+
+// usamos las condiciones
 
 if (!$ejecutar) {
     echo "<script>alert('Problemas al enviar')</script>";
