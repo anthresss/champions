@@ -2,11 +2,11 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
-$host = getenv("MYSQLHOST");
-$user = getenv("MYSQLUSER");
-$password = getenv("MYSQLPASSWORD");
-$db = getenv("MYSQLDATABASE");
-$port = (int)getenv("MYSQLPORT");
+$host = $_ENV["MYSQLHOST"] ?? getenv("MYSQLHOST");
+$user = $_ENV["MYSQLUSER"] ?? getenv("MYSQLUSER");
+$password = $_ENV["MYSQLPASSWORD"] ?? getenv("MYSQLPASSWORD");
+$db = $_ENV["MYSQLDATABASE"] ?? getenv("MYSQLDATABASE");
+$port = (int)($_ENV["MYSQLPORT"] ?? getenv("MYSQLPORT"));
 
 $con = mysqli_connect($host, $user, $password, $db, $port) or die("Problemas al conectar");
 mysqli_select_db($con, $db);
